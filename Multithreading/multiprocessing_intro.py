@@ -22,6 +22,7 @@ if __name__ == "__main__":
     p1 = multiprocessing.Process(target=calc_square, args=(arr,))
     p2 = multiprocessing.Process(target=calc_cube, args=(arr,))
 
+    t = time.time()
     p1.start()
     p2.start()
 
@@ -30,4 +31,4 @@ if __name__ == "__main__":
     print("square_result outside the proccess:", square_result)
     # it will be empty since outside the process address will be different
 
-    print("Done!")
+    print("done in : ", time.time() - t)
